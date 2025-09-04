@@ -1,0 +1,192 @@
+<script type="text/javascript">
+        var gk_isXlsx = false;
+        var gk_xlsxFileLookup = {};
+        var gk_fileData = {};
+        function filledCell(cell) {
+          return cell !== '' && cell != null;
+        }
+        function loadFileData(filename) {
+        if (gk_isXlsx && gk_xlsxFileLookup[filename]) {
+            try {
+                var workbook = XLSX.read(gk_fileData[filename], { type: 'base64' });
+                var firstSheetName = workbook.SheetNames[0];
+                var worksheet = workbook.Sheets[firstSheetName];
+
+                // Convert sheet to JSON to filter blank rows
+                var jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1, blankrows: false, defval: '' });
+                // Filter out blank rows (rows where all cells are empty, null, or undefined)
+                var filteredData = jsonData.filter(row => row.some(filledCell));
+
+                // Heuristic to find the header row by ignoring rows with fewer filled cells than the next row
+                var headerRowIndex = filteredData.findIndex((row, index) =>
+                  row.filter(filledCell).length >= filteredData[index + 1]?.filter(filledCell).length
+                );
+                // Fallback
+                if (headerRowIndex === -1 || headerRowIndex > 25) {
+                  headerRowIndex = 0;
+                }
+
+                // Convert filtered JSON back to CSV
+                var csv = XLSX.utils.aoa_to_sheet(filteredData.slice(headerRowIndex)); // Create a new sheet from filtered array of arrays
+                csv = XLSX.utils.sheet_to_csv(csv, { header: 1 });
+                return csv;
+            } catch (e) {
+                console.error(e);
+                return "";
+            }
+        }
+        return gk_fileData[filename] || "";
+        }
+        </script><!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Book Haven Main Content</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #faf6f1;
+        color: #2c2c2c;
+    }
+
+    .main-content {
+        background-color: #ffffff;
+        padding: 25px;
+        margin: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        box-sizing: border-box;
+        text-align: center;
+    }
+
+    .main-content h3 {
+        font-size: 24px;
+        font-weight: 700;
+        color: #e67e22;
+        margin: 0 0 20px;
+        letter-spacing: 1px;
+    }
+
+    .book-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 24px;
+        margin-top: 25px;
+    }
+
+    .book-card {
+        background-color: #fdfdfd;
+        padding: 18px;
+        border-radius: 12px;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+        text-align: center;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .book-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+    }
+
+    .book-card h4 {
+        font-size: 18px;
+        font-weight: 700;
+        margin: 0 0 12px;
+        color: #333;
+    }
+
+    .book-card p {
+        font-size: 14px;
+        margin: 6px 0;
+        color: #555;
+    }
+
+    .book-card a {
+        display: inline-block;
+        background: linear-gradient(135deg, #e67e22, #d35400);
+        color: #fff;
+        text-decoration: none;
+        padding: 10px 20px;
+        border-radius: 25px;
+        font-size: 14px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .book-card a:hover {
+        background: linear-gradient(135deg, #d35400, #b03a2e);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .book-card a:focus {
+        outline: 2px solid #e67e22;
+        outline-offset: 3px;
+    }
+
+    @media (max-width: 600px) {
+        .main-content {
+            padding: 18px;
+            margin: 12px;
+        }
+
+        .main-content h3 {
+            font-size: 20px;
+        }
+
+        .book-card h4 {
+            font-size: 15px;
+        }
+
+        .book-card p {
+            font-size: 13px;
+        }
+
+        .book-card a {
+            font-size: 13px;
+            padding: 8px 16px;
+        }
+    }
+
+    @media (max-width: 400px) {
+        .book-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+</head>
+<body>
+    <div class="main-content" aria-label="Main Bookstore Content">
+        <h3>Welcome to Book Haven</h3>
+        <div class="book-grid">
+            <div class="book-card">
+                <h4>The Subtle Art Of Not Giving a F*ck </h4>
+                <p>Author: Mark Manson</p>
+                <p>Price: ₹350</p>
+                <a href="cse.html" target="showframe">View Details</a>
+            </div>
+            <div class="book-card">
+                <h4>Do Epic Shit</h4>
+                <p>Author: Ankur Warikoo</p>
+                <p>Price: ₹250</p>
+                <a href="ece.html" target="showframe">View Details</a>
+            </div>
+            <div class="book-card">
+                <h4>The Nagas</h4>
+                <p>Author: Amish Tripathi</p>
+                <p>Price: ₹300</p>
+                <a href="eee.html" target="showframe">View Details</a>
+            </div>
+            <div class="book-card">
+                <h4>Atomic Habits</h4>
+                <p>Author: James CLear</p>
+                <p>Price: ₹150</p>
+                <a href="mech.html" target="showframe">View Details</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arnav Misra - Resume</title>
+
+  <style>
+    /* Background Gradient Animation */
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(-45deg, #e3f2fd, #fce4ec, #e8f5e9, #fff3e0);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      color: #333;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Container */
+    .container {
+      max-width: 950px;
+      margin: 50px auto;
+      background: #fff;
+      padding: 35px;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+      animation: fadeIn 1.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Header Box */
+    .header-box {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 25px;
+      padding: 20px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #007bff22, #00c6ff22);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+      margin-bottom: 30px;
+    }
+
+    .profile-img img {
+      width: 160px;
+      height: 160px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 4px solid transparent;
+      background: linear-gradient(45deg, #007bff, #00c6ff, #ff6ec4);
+      background-size: 200% 200%;
+      animation: borderFlow 6s linear infinite, float 4s ease-in-out infinite;
+      transition: transform 0.4s ease;
+    }
+
+    @keyframes borderFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .profile-img img:hover {
+      transform: scale(1.05) rotate(3deg);
+    }
+
+    .title h1 {
+      font-size: 32px;
+      margin: 0;
+      background: linear-gradient(90deg, #007bff, #00c6ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .title p {
+      font-size: 15px;
+      margin: 4px 0;
+      color: #444;
+    }
+
+    /* Contact Info */
+    .pinfo {
+      font-size: 14px;
+      color: #555;
+      margin-top: 10px;
+    }
+
+    .pinfo span {
+      display: inline-block;
+      margin-right: 15px;
+    }
+
+    hr {
+      border: none;
+      height: 1px;
+      background: linear-gradient(to right, #007bff, transparent);
+      margin: 30px 0;
+    }
+
+    /* Highlighted Cards */
+    .highlight {
+      background: #f9fbff;
+      border-left: 5px solid #007bff;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .highlight:hover {
+      transform: scale(1.02);
+      box-shadow: 0 8px 20px rgba(0, 123, 255, 0.15);
+    }
+
+    h2 {
+      color: #007bff;
+      font-size: 22px;
+      margin-bottom: 15px;
+    }
+
+    h3 {
+      margin: 10px 0 5px;
+      font-size: 18px;
+      color: #222;
+    }
+
+    /* Collapsible Projects */
+    .project {
+      margin-bottom: 15px;
+      border: 1px solid #eee;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .project:hover {
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    }
+
+    .project-header {
+      padding: 12px 18px;
+      background: #f7f9fc;
+      cursor: pointer;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .project-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.6s ease, padding 0.3s ease;
+      padding: 0 18px;
+    }
+
+    .project.active .project-content {
+      max-height: 500px;
+      padding: 12px 18px;
+    }
+
+    .arrow {
+      transition: transform 0.4s ease;
+    }
+
+    .project.active .arrow {
+      transform: rotate(90deg);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <!-- Header Box -->
+    <div class="header-box">
+      <div class="profile-img">
+        <img src="https://i.postimg.cc/tgWvPLVW/IMG-20221219-WA0032.jpg" alt="Profile Picture">
+      </div>
+      <div class="title">
+        <h1>Arnav Misra</h1>
+        <p>Student at Anurag University</p>
+        <div class="pinfo">
+          <span>📍 Hyderabad</span>
+          <span>📞 7078732998</span>
+          <span>📧 arnavmisra1999@gmail.com</span>
+          <span>🎓 23eg110c06@anurag.edu.in</span>
+          <span>💻 @arnav_misra</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Education -->
+    <div class="highlight">
+      <h2>Education</h2>
+      <h3>Schooling</h3>
+      <p>1-12th - St Josephs Academy, Dehradun</p>
+      <h3>Engineering</h3>
+      <p>Computer Science Engineering - Data Science</p>
+    </div>
+
+    <!-- Technical -->
+    <div class="highlight">
+      <h2>Technical Skills</h2>
+      <h3>Languages</h3>
+      <p>C++, Python, Node.js, Java, C#, C</p>
+      <h3>Tools / Libraries</h3>
+      <p>Tensorflow, Huggingface, Colab, ProtoBuffs, OpenCV, ROS, Docker, Springboot, Unity, LATEX, MQTT</p>
+      <h3>Web / OS</h3>
+      <p>TypeScript, JavaScript, Next.js, HTML, CSS, React.js, MacOS</p>
+      <h3>DB / Cloud</h3>
+      <p>MongoDB, Spanner, PostgreSQL, Redis, Netlify, Firebase, Heroku, Kubernetes, Serverless, CI/CD</p>
+    </div>
+
+    <!-- Experiences -->
+    <div>
+      <h2>Experiences</h2>
+      <h3>Google</h3>
+      <p><strong>Software Engineer, Play Store</strong></p>
+      <ul>
+        <li>Added support for indexing fresh YouTube developer videos, boosting engagement by 30%.</li>
+        <li>Worked on LLM-generated content integration (Bard & Gemini).</li>
+        <li>Implemented Short Form Video Cluster backend for YouTube Shorts.</li>
+      </ul>
+    </div>
+
+    <!-- Projects with Collapse -->
+    <div>
+      <h2>Projects</h2>
+
+      <div class="project">
+        <div class="project-header">FlexAPP A1 - Rental Application Automation Tool <span class="arrow">▶</span></div>
+        <div class="project-content">
+          <ul>
+            <li>Cofounder & Lead Developer, built AI tools to parse rental PDFs.</li>
+            <li>Developed React & Next.js web app deployed on AWS.</li>
+            <li>Created ML models for financial-based rental matching.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-header">SSMF - Stevens Student Managed Investment Fund <span class="arrow">▶</span></div>
+        <div class="project-content">
+          <ul>
+            <li>Lead developer managing $700k endowment fund tools.</li>
+            <li>Built ML-based factor model with Tensorflow & Scikit-learn.</li>
+            <li>Developed AWS-deployed app for fund analytics & CI/CD automation.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-header">Rescribe - Code Search Tool <span class="arrow">▶</span></div>
+        <div class="project-content">
+          <ul>
+            <li>Developed NLP-based source code search engine.</li>
+            <li>Built scalable ANTLR4 + Elasticsearch system with GraphQL API.</li>
+            <li>Integrated Gatsby app, VSCode extension, GitHub CI/CD app.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Toggle project details
+    document.querySelectorAll(".project-header").forEach(header => {
+      header.addEventListener("click", () => {
+        const project = header.parentElement;
+        project.classList.toggle("active");
+      });
+    });
+  </script>
+</body>
+</html>
